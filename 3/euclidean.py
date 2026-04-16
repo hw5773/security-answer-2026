@@ -2,7 +2,13 @@ import argparse
 import logging
 
 def euclid(a, b):
-    pass
+    if a <= b:
+        return euclid(b, a)
+
+    if b == 0:
+        return a
+    else:
+        return euclid(b, a % b)
 
 def command_line_args():
     parser = argparse.ArgumentParser()
